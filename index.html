@@ -233,28 +233,27 @@
                 In future research, I would pay more attention to the context of posts, the limitations of classification systems and the ethical responsibilities involved in analysing personal information.</p>
                 Two questions remain for me: If algorithms only understand the parts of our identities that can be measured, what happens to the aspects of ourselves that remain invisible? And how can platforms avoid making inaccurate assumptions about users based on limited online behaviour?</p>
                 <div style="margin-top: 25px; display: flex; flex-direction: column; gap: 25px;">
+                    
                     <div>
-                        <a href="images/Data of 32 friends.png" target="_blank" rel="noopener noreferrer">
-                            <img src="images/Data of 32 friends.png"
+                        <img src="images/Data of 32 friends.png"
                              alt="Data of 32 friends"
-                             style="max-width: 100%; width: 600px; height: auto; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: zoom-in;">
-                        </a>
+                             onclick="openImage(this.src)"
+                             style="max-width: 100%; width: 600px; height: auto; border-radius: 6px; cursor: zoom-in;">
                         <p style="font-size: 14px; color: #888;">
                             Data of 32 friends (Click to enlarge)
                         </p>
-                     </div>
+                    </div>
 
-                     <div>
-                         <a href="images/bivariate table.png" target="_blank" rel="noopener noreferrer">
-                             <img src="images/bivariate table.png"
-                                  alt="Bivariate Table"
-                                  style="max-width: 100%; width: 600px; height: auto; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: zoom-in;">
-                         </a>
-                         <p style="font-size: 14px; color: #888;">
-                             Figure 1. Original scatter plot (Click to enlarge)
-                         </p>
-                     </div>
-   
+                    <div>
+                        <img src="images/bivariate table.png"
+                             alt="Bivariate Table"
+                             onclick="openImage(this.src)"
+                             style="max-width: 100%; width: 600px; height: auto; border-radius: 6px; cursor: zoom-in;">
+                        <p style="font-size: 14px; color: #888;">
+                           Figure 1. Original scatter plot (Click to enlarge)
+                        </p>
+                    </div>
+
                 </div>
             </article>
             <!-- Week 7 -->
@@ -330,5 +329,40 @@
     <script src="assets/js/util.js"></script>
     <script src="assets/js/main.js"></script>
 
+<div id="imageLightbox"
+     onclick="closeImage()"
+     style="display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.92); align-items: center; justify-content: center;">
+
+    <button type="button"
+            aria-label="Close image"
+            onclick="closeImage()"
+            style="position: absolute; top: 15px; right: 25px; color: white; background: transparent; border: none; font-size: 40px; cursor: pointer; z-index: 100000;">
+        &times;
+    </button>
+
+    <img id="lightboxImage"
+         alt="Enlarged image"
+         onclick="event.stopPropagation()"
+         style="max-width: 95vw; max-height: 90vh; object-fit: contain;">
+</div>
+
+<script>
+function openImage(src) {
+    document.getElementById('lightboxImage').src = src;
+    document.getElementById('imageLightbox').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeImage() {
+    document.getElementById('imageLightbox').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeImage();
+    }
+});
+</script>
 </body>
 </html>
